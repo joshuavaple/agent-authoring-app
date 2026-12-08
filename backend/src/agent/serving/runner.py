@@ -20,11 +20,13 @@ class AgentRunner:
     def __init__(self, agent):
         self.agent = agent
 
-    def _create_graph_stream(self, request):  # your create_graph_stream, private
-        # Convert from mlflow request to langgraph input
-        request_mlflow = ResponsesAgentRequest(**request)
-        graph_input = request_to_graph_input(request_mlflow)
-        thread_id = get_thread_id(request_mlflow)
+    def _create_graph_stream(self, request: ResponsesAgentRequest):
+        
+        # Convert from mlflow request to langgraph input -- removed
+        # Instead, whoever calls the runner has to build the mlflow typed request
+        # request_mlflow = ResponsesAgentRequest(**request)
+        graph_input = request_to_graph_input(request)
+        thread_id = get_thread_id(request)
 
         # Create the stream object
         langgraph_stream = self.agent.astream(
@@ -35,11 +37,11 @@ class AgentRunner:
         return langgraph_stream
 
     
-    def run_stream(self, request):
+    def run_stream(self, request: ResponsesAgentRequest):
         langgraph_stream = self._create_graph_stream(request)
         return process_agent_astream_events(langgraph_stream)
     
-    async def run(self, request):
+    async def run(self, request: ResponsesAgentRequest):
         events = [e async for e in self.run_stream(request)]
         items = [e.item for e in events if e.type == "response.output_item.done"]
         response = ResponsesAgentResponse(output=items)
