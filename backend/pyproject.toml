@@ -5,10 +5,14 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "httpx-sse>=0.4.3",
+    "langchain>=1.4.9",
     "langchain-openai>=1.7.4",
+    "mlflow>=3.18.0",
     "pandas==3.1",
     "pydantic-settings>=2.16.2",
     "pytest>=9.2.0",
+    "trafilatura>=2.3.1",
 ]
 
 [build-system]
