@@ -1,0 +1,20 @@
+[project]
+name = "deep-agent"
+version = "0.1.0"
+description = "Minimal Deep Agent that opens a webpage and tells you its content"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents",
+    "langchain>=1.0,<2.0",
+    "langchain-openai",
+    "playwright",
+    "python-dotenv",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["agent"]
